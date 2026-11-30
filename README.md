@@ -2,10 +2,7 @@
 
 [![SQL verification](https://github.com/RipLiquid/RetailLens/actions/workflows/ci.yml/badge.svg)](https://github.com/RipLiquid/RetailLens/actions/workflows/ci.yml)
 
-A reproducible PostgreSQL portfolio project answering a practical question:
-**Which customers and products drive revenue after returns, and where should the business focus next?**
-
-This is a fictional Canadian retailer using deterministic synthetic data. Amounts are CAD. Findings demonstrate analytical methods; they are not evidence about an actual company. All customer identifiers and transactions are generated.
+RetailLens uses PostgreSQL to analyze revenue after returns, repeat purchases, and product performance. The Canadian retailer and its transactions are synthetic. All amounts are in CAD.
 
 ## Start here
 
