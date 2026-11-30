@@ -10,29 +10,25 @@ RetailLens uses PostgreSQL to analyze revenue after returns, repeat purchases, a
 2. Run either workflow below, then read the [findings](docs/findings.md).
 3. Inspect the [analysis SQL](sql/04_analysis.sql) and [exported results](outputs/).
 
-### Option A: run locally without a database server
+### Option A: local PGlite
 
-Install Node.js 20+ and run these commands **inside this directory**:
+With Node.js 20+ installed, run these commands from the repository root. The verifier creates an in-memory database, runs the quality checks, and exports CSVs and query plans to [outputs](outputs/).
 
 ```sh
 npm ci --ignore-scripts
 npm run verify
 ```
 
-The runner starts a fresh in-memory PGlite database (PostgreSQL compiled to WebAssembly), executes the SQL files in order, fails on quality-check errors, and exports CSV results plus query plans. It does not create a persistent server. The JavaScript file is a verification wrapper; the model, data generation, analysis, and quality rules live in SQL.
+### Option B: PostgreSQL server
 
-### Option B: run on PostgreSQL
-
-Use a fresh development database with permission to create a schema and a function:
+Create a fresh development database where you can create schemas and functions, then run [run.sql](run.sql).
 
 ```sh
 createdb commerce_portfolio
 psql -d commerce_portfolio -f run.sql
 ```
 
-`run.sql` is a psql script. In pgAdmin or DBeaver, run `sql/01_schema.sql` through `sql/06_performance.sql` individually in numerical order. The first file creates the dedicated `commerce` schema; it intentionally fails if the schema already exists. To rerun without deleting anything, use a new empty database. PostgreSQL server execution is a separate verification step from the included PGlite run.
-
-Explore the outputs on either engine:
+In pgAdmin or DBeaver, run [SQL files 01 through 06](sql/) in order. Use a new empty database for each run because the first script creates the `commerce` schema.
 
 ```sql
 SELECT * FROM commerce.monthly_performance ORDER BY month;
