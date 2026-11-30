@@ -6,10 +6,9 @@ RetailLens uses PostgreSQL to analyze revenue after returns, repeat purchases, a
 
 ## Start here
 
-1. Read [the business brief](docs/business_brief.md) for the decision context.
-2. Review [the model and metric definitions](docs/data_dictionary.md).
-3. Run the project using either option below.
-4. Read [the findings](docs/findings.md), inspect [analysis SQL](sql/04_analysis.sql), then review the exported evidence in `outputs/`.
+1. Read the [business brief](docs/business_brief.md) and [data dictionary](docs/data_dictionary.md) for the decision and metric definitions.
+2. Run either workflow below, then read the [findings](docs/findings.md).
+3. Inspect the [analysis SQL](sql/04_analysis.sql) and [exported results](outputs/).
 
 ### Option A: run locally without a database server
 
