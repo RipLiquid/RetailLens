@@ -65,18 +65,14 @@ docs/                      Brief, definitions, findings and interview notes
 outputs/                   Reproducible evidence from the verification run
 ```
 
-## Limitations and next work
+## Limitations
 
-- The seed deliberately raises apparel return probability. This is an engineered pattern, not a discovered real-world causal relationship.
-- Acquisition costs, advertising spend, shipping, taxes and return processing costs are absent. This project cannot establish CAC, ROAS or full profitability.
-- Returned items are assumed resellable at full cost. Merchandise margin is not operating profit.
-- Data is synthetic and generated independently in several dimensions; it is unsuitable for forecasting validation or real customer-behavior conclusions.
-- Retention uses completed purchases, including purchases ultimately fully refunded. RFM excludes customers without completed orders. Both are explicit modeling choices.
-- The benchmark is small and engine-specific. No production latency or universal index speedup is claimed.
+- **Synthetic data.** The generator raises apparel return probability by design. The sample supports method checks, with limited use for forecasts or claims about real customers.
+- **Merchandise margin.** Returned items are assumed resellable at full cost. The data excludes acquisition, advertising, shipping, tax, and return processing costs.
+- **Customer definitions.** Retention counts completed purchases even if fully refunded. RFM covers customers with at least one completed purchase.
+- **Benchmark scope.** The before-and-after index plans apply to this small dataset and engine. Production latency requires a separate benchmark.
 
-To make this your own, add a documented real dataset, adapt the model, rerun the checks, and replace the findings with your own decision memo. Never present generated transactions as real company experience.
-
-Technical references: [PostgreSQL EXPLAIN documentation](https://www.postgresql.org/docs/current/using-explain.html), [series generation](https://www.postgresql.org/docs/current/functions-srf.html), and [window functions](https://www.postgresql.org/docs/current/tutorial-window.html).
+See the [PostgreSQL EXPLAIN guide](https://www.postgresql.org/docs/current/using-explain.html) for interpreting query plans.
 
 ## Continuous integration
 
